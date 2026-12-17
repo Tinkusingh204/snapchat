@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Security Awareness Login Demo</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; display: grid; place-items: center;
+      background: #fffc00; font-family: Arial, sans-serif;
+    }
+    .card {
+      width: min(360px, calc(100% - 32px)); padding: 32px;
+      background: #fff; border-radius: 16px; text-align: center;
+      box-shadow: 0 8px 28px rgba(0,0,0,.15);
+    }
+    .logo { font-size: 42px; }
+    input, button {
+      width: 100%; padding: 13px; margin-top: 12px;
+      border-radius: 8px; font-size: 15px;
+    }
+    input { border: 1px solid #ccc; }
+    button { border: 0; background: #222; color: #fff; cursor: pointer; }
+    #message { margin-top: 18px; line-height: 1.5; }
+    .note { color: #666; font-size: 12px; margin-top: 22px; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="logo" aria-hidden="true">🔐</div>
+    <h2>Login Security Demo</h2>
+    <p>Cyber Security Awareness Training</p>
+    <form id="demoForm">
+      <input type="text" placeholder="Demo username" autocomplete="off" required>
+      <input type="password" placeholder="Demo password" autocomplete="off" required>
+      <button type="submit">Run Demo</button>
+    </form>
+    <p id="message" role="status"></p>
+    <p class="note">Educational simulation only. Credentials are not stored or transmitted.</p>
+  </main>
+  <script>
+    document.getElementById('demoForm').addEventListener('submit', function (event) {
+      event.preventDefault();
+      this.reset();
+      document.getElementById('message').textContent =
+        'Training demo: never enter your password on an unverified website.';
+    });
+  </script>
+</body>
+</html>
